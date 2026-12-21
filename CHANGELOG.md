@@ -3,6 +3,37 @@
 All notable changes to the Domain Investors template. Versions follow the
 git tags; the Commerce Domains release each one installs is noted.
 
+## 1.0.7 - 2026-12-21
+
+Commerce Domains 1.0.6.
+
+### Security
+
+- Drupal core 11.5.1, from 11.4.12: SA-CORE-2026-017 (remote code execution)
+  and -019 (access bypass), both highly critical, -020 (information
+  disclosure), critical, and -018 (gadget chain), moderately critical.
+- Twig 3.32.1: four fixes, the most serious a sandbox bypass.
+- composer/installers: a path traversal through a package's install name.
+
+### Fixed
+
+- A new install on Drupal core 11.5 answered every admin page with an error:
+  core no longer places the Shortcuts block in the navigation, which the
+  recipe turned into the Dashboard button. The recipe now adds the button
+  whole. Sites already installed are not affected.
+
+### Changed
+
+- Commerce 3.4, and minor updates to the other contributed modules.
+
+### Upgrading a site made from 1.0.6
+
+```sh
+composer update "drupal/*" "symfony/*" "twig/*" composer/installers -W
+drush updb
+drush config:export
+```
+
 ## 1.0.6 - 2026-11-16
 
 Commerce Domains 1.0.6.

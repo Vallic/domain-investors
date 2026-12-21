@@ -268,13 +268,21 @@ config:
         use_admin_theme: true
     # The Dashboard button at the top of the navigation, in place of
     # Shortcuts, which this site does not install (as Drupal CMS does it).
+    # The whole component, not only its configuration: core 11.5 no longer
+    # places Shortcuts by default, so there may be nothing here to change, and
+    # a component without a region or "additional" breaks every admin page.
     navigation.block_layout:
       simpleConfigUpdate:
-        sections.0.components.2622e40b-8786-4b8c-8883-19e49da53023.configuration:
-          id: navigation_dashboard
-          label: Dashboard
-          label_display: '0'
-          provider: dashboard
+        sections.0.components.2622e40b-8786-4b8c-8883-19e49da53023:
+          uuid: 2622e40b-8786-4b8c-8883-19e49da53023
+          region: content
+          configuration:
+            id: navigation_dashboard
+            label: Dashboard
+            label_display: '0'
+            provider: dashboard
+          weight: 0
+          additional: {  }
 
     # The front page lists the domains for sale.
     system.site:
